@@ -9,14 +9,17 @@ from moviepy import VideoFileClip
 from faster_whisper import WhisperModel
 
 # =================================================================
-APP_ID = "cli_a933d7d807389cc2"
-APP_SECRET = "HQgtMVPqIRPch0QsOF5kDSYQRDxrdUbV"
-VERIFICATION_TOKEN = "qI1VeEdldFjyv4drPBK2DdwR5EjcuLaN"
-APP_TOKEN = "SBfCbiiuKaFWQtssA34c9yWDn9c"
-TABLE_ID = "tblguR04kELJDduV"
-ALAPI_TOKEN = "6wbmswwoeabdyyf5wx9jfan5vsi2qi"
-RESULT_COLUMN_NAME = "提取文案"
-LINK_COLUMN_NAME = "链接"
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# 输入自己的配置
+APP_ID = os.getenv("FEISHU_APP_ID")
+APP_SECRET = os.getenv("FEISHU_APP_SECRET")
+APP_TOKEN = os.getenv("FEISHU_APP_TOKEN")
+TABLE_ID = os.getenv("FEISHU_TABLE_ID")
+ALAPI_TOKEN = os.getenv("ALAPI_TOKEN")
 # =================================================================
 
 app = FastAPI()
